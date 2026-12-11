@@ -1,0 +1,24 @@
+# Configuration Render (« Blueprint ») : Render lit ce fichier et crée tout seul
+# le service web, le disque pour les données et le mot de passe.
+services:
+  - type: web
+    name: ma-boutique
+    runtime: node
+    # Un disque persistant n'est pas disponible avec l'offre gratuite : « starter » est la plus petite offre qui le permet.
+    plan: starter
+    region: frankfurt          # Europe : la plus proche du Bénin
+    buildCommand: "echo Aucune installation nécessaire"
+    startCommand: npm start
+    healthCheckPath: /sante
+    autoDeploy: true           # chaque envoi sur GitHub met le site à jour automatiquement
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: MOT_DE_PASSE
+        generateValue: true    # Render génère un mot de passe solide (visible dans l'onglet « Environment »)
+      - key: NODE_VERSION
+        value: "22"
+    disk:
+      name: donnees-boutique
+      mountPath: /var/data     # data/boutique.json et les sauvegardes automatiques sont ici
+      sizeGB: 1

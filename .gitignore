@@ -1,0 +1,5 @@
+# Données de la boutique (personnelles : ne pas publier)
+data/
+node_modules/
+*.tmp
+.DS_Store

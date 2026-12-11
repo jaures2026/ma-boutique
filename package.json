@@ -1,0 +1,16 @@
+{
+  "name": "ma-boutique",
+  "version": "1.0.0",
+  "description": "Gestion quotidienne d'une boutique e-commerce : commandes, rappels, relances WhatsApp et suivi client.",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "reset": "node scripts/reinitialiser.js",
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

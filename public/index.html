@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Ma Boutique</title>
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- En-tête : nom de la boutique + navigation (ordinateur) -->
+  <header class="entete">
+    <a href="#/" class="marque"><span class="logo" aria-hidden="true">🛍️</span> <span id="nom-boutique">Ma Boutique</span></a>
+    <nav class="nav-haut" aria-label="Navigation principale">
+      <a href="#/" data-route="">Aujourd'hui</a>
+      <a href="#/commandes" data-route="commandes">Commandes</a>
+      <a href="#/nouvelle" data-route="nouvelle">+ Nouvelle</a>
+      <a href="#/parametres" data-route="parametres">Paramètres</a>
+    </nav>
+  </header>
+
+  <main id="app" tabindex="-1">
+    <p class="chargement">Chargement…</p>
+  </main>
+
+  <!-- Navigation du bas (téléphone) -->
+  <nav class="nav-bas" aria-label="Navigation">
+    <a href="#/" data-route=""><span aria-hidden="true">📋</span>Aujourd'hui<b class="pastille" id="pastille-urgent" hidden></b></a>
+    <a href="#/commandes" data-route="commandes"><span aria-hidden="true">📦</span>Commandes</a>
+    <a href="#/nouvelle" data-route="nouvelle" class="nav-nouvelle"><span aria-hidden="true">＋</span>Nouvelle</a>
+    <a href="#/parametres" data-route="parametres"><span aria-hidden="true">⚙️</span>Réglages</a>
+  </nav>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
