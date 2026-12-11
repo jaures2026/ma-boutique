@@ -139,7 +139,14 @@ L'application est un simple programme Node.js, sans dépendance. Elle tourne don
 
 Variables disponibles : `PORT` (souvent fourni par l'hébergeur), `DATA_DIR`, `MOT_DE_PASSE`. Le fuseau horaire du Bénin est appliqué automatiquement, même sur un serveur à l'étranger.
 
-### Option A : Render, Railway ou Fly.io (le plus simple)
+### Option A (recommandée) : Render, configuration automatique
+Le fichier **`render.yaml`** décrit déjà tout : service web, disque de 1 Go pour les données (`/var/data`), mot de passe généré automatiquement, vérification de bon fonctionnement sur `/sante`.
+1. Déposez le projet sur **GitHub**, dans un dépôt **privé**.
+2. Sur **render.com**, connectez-vous avec GitHub, puis choisissez **New → Blueprint** et sélectionnez le dépôt. Cliquez sur **Apply**.
+3. Le mot de passe se trouve dans Render : service *ma-boutique*, onglet **Environment**, variable `MOT_DE_PASSE`. À l'ouverture du site, tapez n'importe quel nom d'utilisateur et ce mot de passe.
+4. Chaque modification envoyée sur GitHub met le site à jour automatiquement. Les données sur le disque sont conservées.
+
+### Autres hébergeurs : Railway, Fly.io…
 1. Créez un compte gratuit sur **GitHub** et déposez-y le dossier du projet. Le dossier `data/` est exclu automatiquement grâce au fichier `.gitignore` : vos données ne sont pas publiées.
 2. Sur l'hébergeur, créez un service web à partir de ce dépôt :
    - commande de démarrage : `npm start` ;
